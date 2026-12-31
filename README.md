@@ -10,15 +10,17 @@ This repository archives **only verifiable engineering receipts**: UTC commit ti
 
 ---
 
-## Resolution / Epilogue (`2026-12-31 01:07-01:18 UTC`)
+## Resolution / Epilogue (`2026-12-31 01:07-13:19 UTC`)
 
-**UPD:** Following the public Discord callout and archived receipts below, `jaedync/crucible-strix-halo` cleaned up all three core items within ~35 minutes (all three PRs are now **merged**; current `main` HEAD: `4155402594167228d15b9c125a5212d22ebbdcfd`):
+**UPD:** Following the public Discord callout and archived receipts below, `jaedync/crucible-strix-halo` cleaned up all three core items within ~35 minutes, then merged 16 more PRs (`#700..#715`, ~1.3 PR/h; live `main` HEAD: **`ead990cb`** at `2026-12-31T13:19:35Z`):
 
 1. **PR #698 [MERGED `8ddb28ac`, `2026-12-31T01:11:27Z`, [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json)]**: reverted PR #672 (`Split-RaBitQ`) completely (all 46 added/modified files). The PR body still frames the code as derived from three arXiv papers without reading `Cheblan/faf` source code, while admitting the worker brief used `Cheblan/faf`'s benchmark bar, coined name (`Split-RaBitQ`), and design parameters (`z = 8.5`, nested 1-bit/2-bit planes, 3-round 512-point FWHT) from `Cheblan/faf` PR #93/#98/#100 (`docs/SPLIT_RABITQ.md`) without credit, and states: *"Credit belongs to `Cheblan/faf` for the Split-RaBitQ design, naming, and tail-audit methodology."*
 2. **PR #697 [MERGED `c9806a37`, `2026-12-31T01:07:08Z`, [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json)]**: published the Dec 25 `faf_3f0a8a1_strip_n_guard.patch` ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)), credited `@yukij3` and `Cheblan/faf#29`, recorded both unmodified (`7b5e114a`) and patched (`9385d9ca`) binary digests, and updated `tools/rival/README.md`, `docs/QUALITY.md`, `docs/BENCHMARKS.md`, and `docs/RIVALS.md` to disclose that OpenAI `logprobs` disables default `CRUCIBLE_HEAD_SCREEN=auto` (`Q2`).
-3. **PR #699 [MERGED `41554025`, `2026-12-31T01:18:57Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Halogen's `answer_room`, `tool_call_from_reasoning`, and `--end-of-turn-guard` were not listed in that permissive-only sweep.)*
+3. **PR #699 [MERGED `41554025`, `2026-12-31T01:18:57Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Neither `Halogen` nor `powderluv/plasm` appeared in that sweep.)*
+4. **PR #705 [MERGED `6173c99a`, `2026-12-31T04:18:20Z`, [`receipts/crucible_pr705.json`](receipts/crucible_pr705.json)]**: added CI rule `copyleft-or-proprietary-ref` in `tools/ci/hygiene_scan.py:131-144` ([saved rules](receipts/crucible_hygiene_scan_6173c99a_rules.py)) blocking references to `Cheblan`, `Cheblan/faf`, `faf-archive`, `peonist-ai`, and `halogen-flash-server` across all tracked files except the allowlisted benchmark/repro files in `tools/ci/hygiene_allow.toml:112-130` ([saved allowlist](receipts/crucible_hygiene_allow_6173c99a_copyleft.toml)), plus removed 39 internal tracker tags.
+5. **Post-`#699` precision / credit status (`#700..#715`, `ead990cb`):** zero changes to `CRUCIBLE_EXACT=0` default shortcuts, `logprobs` behavior, external BF16-teacher evals, or `docs/THIRD_PARTY.md` credits (`powderluv/plasm`, `Halogen`, `Cheblan`, `faf` remain absent). Remaining PRs are host/Rust/AVX2/XGrammar/kernel `perf` work plus `#701` (SSE keepalive), `#708` (Quint/TLC storage ledger verification), and `#714` (longer replay prefix retention under cache pressure).
 
-Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93` and the `bb5ad9d2` default-precision audit in §4.B).
+Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93`, the `bb5ad9d2` default-precision audit in §4.B, and the `2026-12-31` fact-check updates in §2.2-2.3).
 
 ---
 
@@ -62,8 +64,8 @@ In PR #672 (`dc8bf17`, saved in [`receipts/crucible_pr672.json`](receipts/crucib
 
 | Feature | `faf-archive` / `faf` (earlier) | `crucible-strix-halo` (later) | Lag | Credit to `faf` |
 | :--- | :--- | :--- | :---: | :---: |
-| **Two-Stage Act-PCA `lm_head`** (`draft2s`/`lm2s`) | `2026-11-27 07:59 UTC` (`b64923e`, PR #10 `f0a6077`) | `2026-12-15 06:32 UTC` (`fe67437a`, Q2 `head_screen`) / `2026-12-30` (PR #672) | 17d 22h / 33d | 0 |
-| **`Panel16` / `ExpertPanel` / `DensePanel`** | `2026-12-05 / 12-06` (`faf-archive` PR #22, #23) | `2026-12-17` (`v0.46.0`, `CHANGELOG.md:1022`) | 11 days | 0 |
+| **Two-Stage Act-PCA `lm_head`** (`draft2s`/`lm2s`) | `2026-11-27 07:59 UTC` (`b64923e`, PR #10 `f0a6077`) | `2026-12-15 06:32 UTC` (`fe67437a`, Q2 `head_screen`, distinct non-PCA algo; see §2.3) / `2026-12-30` (PR #672) | 17d 22h / 33d | 0 |
+| **`Panel16` / `ExpertPanel` / `DensePanel`** | `2026-12-05 / 12-06` (`faf-archive` PR #22, #23) | `2026-12-17` (`v0.46.0`, `CHANGELOG.md:1022`) | 11 days | 0 *(withdrawn after fact-check: `Panel16` has 0 hits in `crucible`; `DensePrefill` predates `#112` in `199a5ec0`/`274eecea`)* |
 | **`KvPagePool`** (different designs: static slab vs dynamic segments) | `2026-12-10 08:14 UTC` (`faf-archive` `965a68f`) | `2026-12-18 22:03 UTC` (`e2fb9ab8`, PR #151) | 8.6 days | 0 |
 | **Mid-prefill recurrent / GDN checkpoints** | `2026-12-10 11:27 UTC` (`faf-archive` PR #57, #58) | `2026-12-24 00:12 UTC` (`0e82cb1`, PR #362, from user issue **#347** by `raidzx`) | 14 days | 0 *(excluded from accusations: user feature request)* |
 | **Exact periodic `tool-loop-guard` + `thinking-loop-guard`** | `2026-12-22 13:02-15:48 UTC` (`faf-archive` PR #158) | `2026-12-24` (`v0.57.0`) and `2026-12-27` (PR #490, from user issue **#481** by `raidzx`) | 2-5 days | 0 *(excluded from accusations: user feature request)* |
@@ -101,6 +103,8 @@ Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.
   - `HeadScreenStats`: `crucible fe67437a` (`2026-12-15 06:32 UTC`) predated `warpgrid d7d2a00` (`17:59 UTC`) by 11.5h.
   - `PACKED_X`: present in `crucible`'s initial public commit (`ff7f6551`, `2026-10-15`).
   - `mid-prefill checkpoints` (PR #362) and `tool-loop circuit breaker` (PR #490): user feature requests `#347` and `#481` by `raidzx` in `crucible-strix-halo`.
+  - `Panel16` / `DensePanel` / `ExpertPanel` (`#112`, `nemochonk/kernels/panel.h:334-378`): `Panel16` has **0 hits** across all of `crucible-strix-halo` git history, and `DensePrefill` predates `#112` (`199a5ec0`, `2026-12-07 05:56 UTC`; `274eecea`, `2026-12-07`).
+  - `head_screen` v1 (`a69ac21a`, `2026-12-14T23:08:43Z`, PR #94): distinct non-PCA algorithm (GPU load-time 2-bit quantization of EXL3 Hadamard tiles, `~62 ms`); separate from the reverted `PR #672` Act-PCA `Split-RaBitQ`. *(Caveat: his cited MIT upstream `powderluv/plasm` is still absent from `#94`, `HEAD`, and `docs/THIRD_PARTY.md`.)*
   - `Hy4.1-flash DFly2`, `Muse-Glimmer-1.5-30B`, `DeepSeek-V4.1-Flash-1214`, `DFlash2`, `abliteration`: parallel model-launch work.
 
 ### 2.3 Public Discord Context
@@ -121,6 +125,9 @@ Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.
   - `07:44`: *"Sorry on the faf optimization bit, the software factory has been as we are now very aware misaligned. I of course would never intentionally do that, and I'll fix this asap. Apologies of course / I've been out and about the past week and have been more hands off than I should"*
   - `07:57`: *"I believe the misalignment came from the clankers attempting to be compliant to keep Crucible Apache-2.0 open source without pulling in verbatim AGPL-3.0 code. But that doesn't preclude from requiring accreditation where it's due. / Working on the ask from yukij as well, but I'm busy tonight so it might take longer, sorry"*
   - Left unanswered in this thread: documenting that OpenAI `logprobs` unconditionally disables the default Q2 `head_screen` (`engine/exl3/head_screen.h:3`).
+- **`2026-12-31 10:10` (follow-up reply to `@yukij`, [screenshot](screenshots/2026-12-31_jaedyn_1010_followup.jpg)):**
+  - *What checks out against git:* (1) The `Dec 25` `strip_n` timeline matches (`faf#29` opened `05:16:44 UTC`, `abb28fc` merged `07:10:32 UTC`, `3f0a8a1` merged `13:23:50 UTC`, `faf#29` merged `14:59:32 UTC`), and the published patch ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)) uses a different code style (`ht4_strip_ok` lambda / inline `wo_n_strips`) than `yukij3`'s `ht4_takes_packed` helper in `1b13104` (the real fault was shipping `#441` without the `.patch`, now fixed in `#697`). (2) `head_screen` v1 (`a69ac21a`, `#94`) really is a non-PCA 2-bit load-time screen. (3) `Panel16` has 0 hits in `crucible` and `DensePrefill` appears in `199a5ec0`/`274eecea` (`2026-12-07`), so that row is withdrawn in §2 above. (4) `#362` (`#347/#349`), `#363` (`llama.cpp` DRY + 2-stage thinking guard), and `#490` (`#481`) were already excluded.
+  - *What does not hold up or was omitted:* (1) He cites MIT **`powderluv/plasm`** as informing `head_screen` v1, yet `powderluv/plasm` has **0 mentions** in `PR #94`, `HEAD`, or `docs/THIRD_PARTY.md` (even after `#699`'s 545-commit provenance audit). (2) He frames the `#441` callout as *"intended to put faf in it's best light around a bug that hadn't been merged with a fix yet"*, though the missing `.patch` in `#441` was his own gap. (3) Zero comment on `head_screen` v1's fixed `top-32`/`top-64` no-fallback quality trade-off, `PR #693` (`mean_kl = 0.043980`, `21/411` top-1 flips), the `CRUCIBLE_EXACT=0` shortcuts in §4.B, `Halogen`, or why `PR #698` still framed `#672` as derived from arXiv papers despite feeding `docs/SPLIT_RABITQ.md` to the worker.
 - *Explicitly excluded as evidence of cross-repo monitoring:* `2026-12-20 00:33` ([screenshot](screenshots/2026-12-20_jaedyn_postbox_owner_session.jpg)) says *"It can poll for changes to the repo"*, where *"the repo"* ambiguously refers to Crucible's own repo.
 
 ---
@@ -212,10 +219,11 @@ Verbatim from `engine/exl3/head_screen.h:3` ([`receipts/crucible_head_screen_bcf
 
 ## 6. Reproducing These Checks
 
-- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (initial audit pin: `bcf7909ff348e0cee5d932cd42525b8451c3b671`; post-resolution `HEAD` at `#699`: `4155402594167228d15b9c125a5212d22ebbdcfd`)
+- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (initial audit pin: `bcf7909ff348e0cee5d932cd42525b8451c3b671`; post-resolution `HEAD` at `#699`: `4155402594167228d15b9c125a5212d22ebbdcfd`; checked live at `#715`: `ead990cb`)
 - `gh pr view 697 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json))
 - `gh pr view 698 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json))
 - `gh pr view 699 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json))
+- `gh pr view 705 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr705.json`](receipts/crucible_pr705.json))
 - `gh pr view 672 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr672.json`](receipts/crucible_pr672.json))
 - `gh pr view 441 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr441.json`](receipts/crucible_pr441.json))
 - `gh pr view 29 -R Cheblan/faf` (snapshot: [`receipts/faf_pr29.json`](receipts/faf_pr29.json))
