@@ -127,11 +127,11 @@ Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.
 
 ## 3. Two-Way Fairness Check
 
-### Where `Crucible` (or others) shipped earlier
+### Where `Crucible` (or others) shipped earlier (and launch-day parallel work)
 | Feature | Earlier repo | `faf-archive` / `faf` |
 | :--- | :--- | :--- |
-| **`NemoChonk Q8_G64` trunk + native `MXFP4` + `Q4_G64` draft head** | `Crucible` `2026-12-17` (`v0.46.0`, `CHANGELOG.md:1022`) | `faf-archive` PR #95 `2026-12-18 08:24 UTC` (+1 day) |
-| **Basic 1+1-bit RaBitQ head screen + `2^-50` Hoeffding bound (single mean vector `u`)** | `gufo-org/gufo` `2026-12-24 09:22 UTC` (`67b4cd1`) / `12-28` (`c887aed`) | `faf` PR #93 `2026-12-29 19:33 UTC` (adds Act-PCA subspace deflation, `z=8.5`, nested Stage 0/2, tail audit) |
+| **`NemoChonk` launch-day support** *(parallel race)* | `Crucible` `v0.46.0` (`968e5590`, `2026-12-17 21:57 UTC`) released `Q8_G64/MXFP4` on `main` first | `faf-archive` started earlier (`d8f2dbf`, `2026-12-17 20:50 UTC`, **1h 08m before `v0.46.0`**; `HT4` + `Panel16` `0b628ac` at `21:38 UTC`); merged PR #95 (`89a8e7c`) on `2026-12-18 08:45 UTC` |
+| **Basic 1+1-bit RaBitQ head screen (single mean vector `u`)** | `gufo-org/gufo` `2026-12-24 09:22 UTC` (`67b4cd1`) / `12-28` (`c887aed`): `kSigmas = 8.3256` (`sqrt(100 ln 2)`, **`2^-50`** Hoeffding bound) | `faf` PR #93 `2026-12-29 19:33 UTC`: adds Act-PCA subspace deflation, nested Stage 0/2, **`z = 8.50`** (**`2^-52.1`**, `+0.174 sigma` / `~4.3x` tighter than `gufo`), and a `6.512T`-eval tail audit (`max = 7.1475 sigma`, leaving **`1.35 sigma`** of extra safety margin above the worst observed outlier) |
 | **Answer room (`1024` tok), heading guard, HT4 trellis** | `Halogen` (`0.11` / `0.18.16`) | Explicitly credited in `faf` source |
 | **Dynamic draft budget** | `Gufo` | Explicitly credited in `faf` source |
 
