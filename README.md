@@ -34,7 +34,7 @@ Everything below is preserved unchanged as the historical record at `bcf7909` (p
 | `2026-12-15 06:32` | `jaedync/crucible-strix-halo` | `fe67437a` (PR #94 / `v0.44.28`) | Crucible ships its own `head_screen`: fixed Q2 `top-32` (560 tokens) / `top-64` (99.92% top-20 recall), no fallback, disabled under `logprobs` (**17d 22h 33m after `b64923e`**) |
 | `2026-12-22 20:35` | `Cheblan/faf-archive` | `8455227` | Upgrades Act-PCA to SPCA v3 `R=1024` with adaptive guards |
 | `2026-12-29 19:33` | `Cheblan/faf` | `3ee9138` (**PR #93**) | *Replace `lm_head_2s` with Subspace-Deflated Split-RaBitQ verify head* (`z = 8.5`, `~2^-52`, Act-PCA subspace deflation, nested Stage 0/2, exact Q8 rescore + full-Q8 fallback) |
-| `2026-12-30 05:25` | `Cheblan/faf` | `45f4ed7` (**PR #98**) | `abliter8-ai/feat/rabitq-tail-audit`: 3-Halo `3.256T` pairs/stage (`6.512T` total stage evals) tail audit |
+| `2026-12-30 05:25` | `Cheblan/faf` | `45f4ed7` (**PR #98**) | by `@abliter8-ai` (`feat/rabitq-tail-audit`): 3-Halo parallel `3.256T` pairs/stage (`6.512T` total stage evals) tail audit |
 | `2026-12-30 08:20` | `Cheblan/faf` | `92ebaf2` (**PR #100**) | **`docs/SPLIT_RABITQ.md`**: full technical writeup, `gfx1151` pipeline, and audit data |
 | `2026-12-30 13:01` | `jaedync/crucible-strix-halo` | `dc8bf17` (**PR #672**) | **`feat(head-screen): add clean-room subspace-deflated Split-RaBitQ for sampled decode`** (**4h 41m after `docs/SPLIT_RABITQ.md`**) |
 
