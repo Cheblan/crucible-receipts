@@ -156,6 +156,9 @@ Verbatim from `engine/exl3/head_screen.h:3` ([`receipts/crucible_head_screen_bcf
   - `4,096`: `0.01155 nats`; `8,192`: `0.00246 nats`; `12,288`: `0.02640 nats`; `16,384`: `0.00006 nats`; **32 teacher-forced rows after 16K: mean `0.0256 nats`**.
   - For scale, Mistral 5 Nano runtime drift in `faf` (`0292bd3`): `half-u + bf16` vs `exact + bf16x2` = `0.00046 - 0.00091 nats`; `kv-cache q8` vs `bf16` = `0.00052 - 0.00095 nats`.
   - *Caveat:* measured on `v0.46.8`; newer builds (`bcf7909+`) need fresh `16K-64K` evaluation against an external BF16 teacher.
+- **Self-reported `PR #693` (`e3759b93`, `2026-12-30T23:42:55Z`, NemoChonk-Flash-422B, [`receipts/crucible_pr693.json`](receipts/crucible_pr693.json)):**
+  - All non-0-ULP WMMA paths are gated on `!NumericsExact()` (active under default `CRUCIBLE_EXACT=0`, bypassed under `CRUCIBLE_EXACT=1`).
+  - Across `411` held-out tokens (**default vs exact on identical weights**): **`mean_kl = 0.043980`**, **`top1_agree = 390/411`** (`94.89%`, **21 argmax mismatches / 5.1%**), 30-layer vision `cosine = 0.99840424`.
 - **`--kv-cache-dtype q8-q4_1`** (`CHANGELOG.md:1480-1486`, opt-in) -> `CRUCIBLE_EXACT=1` forces `fp16`.
 - **`--tool-loop-guard on`, `--thinking-loop-guard on`, `--thinking-answer-room auto`** (`CHANGELOG.md:189,558,561`) -> off under `CRUCIBLE_EXACT=1`.
 - **Non-exact live append** (`CHANGELOG.md:588`): greedy tokens can differ slightly from cold prefill; disabled under `CRUCIBLE_EXACT=1`.
