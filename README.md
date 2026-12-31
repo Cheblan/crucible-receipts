@@ -10,6 +10,18 @@ This repository archives **only verifiable engineering receipts**: UTC commit ti
 
 ---
 
+## Resolution / Epilogue (`2026-12-31 01:07-01:11 UTC`)
+
+Following the public Discord callout and archived receipts above, `jaedync/crucible-strix-halo` addressed all three core items within ~25 minutes:
+
+1. **PR #698 [MERGED `8ddb28ac`, `2026-12-31T01:11:27Z`, [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json)]**: reverted PR #672 (`Split-RaBitQ`) completely (all 46 added/modified files). The PR body acknowledges that the task brief used `Cheblan/faf`'s benchmark bar, coined name (`Split-RaBitQ`), and design parameters (`z = 8.5`, nested 1-bit/2-bit planes, 3-round 512-point FWHT) from `Cheblan/faf` PR #93/#98/#100 (`docs/SPLIT_RABITQ.md`) without credit, and states: *"Credit belongs to `Cheblan/faf` for the Split-RaBitQ design, naming, and tail-audit methodology."*
+2. **PR #697 [MERGED `c9806a37`, `2026-12-31T01:07:08Z`, [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json)]**: published the Dec 25 `faf_3f0a8a1_strip_n_guard.patch` ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)), credited `@yukij3` and `Cheblan/faf#29`, recorded both unmodified (`7b5e114a`) and patched (`9385d9ca`) binary digests, and updated `tools/rival/README.md`, `docs/QUALITY.md`, `docs/BENCHMARKS.md`, and `docs/RIVALS.md` to disclose that OpenAI `logprobs` disables default `CRUCIBLE_HEAD_SCREEN=auto` (`Q2`).
+3. **PR #699 [OPEN `2026-12-31T01:10:42Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Halogen's `answer_room`, `tool_call_from_reasoning`, and `--end-of-turn-guard` were not listed in that permissive-only sweep.)*
+
+Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93`).
+
+---
+
 ## 1. Main Incident: `Subspace-Deflated Split-RaBitQ` (4h 41m, zero attribution)
 
 ### Timeline (UTC)
