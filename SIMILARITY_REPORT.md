@@ -2,7 +2,7 @@
 
 Repos scanned: **20**. Runtime: **19.8s** (1 thread).
 
-> ВАЖНО: это тупой текстовый фильтр (кандидаты для ручной проверки, НЕ готовые обвинения).
+> Note: coarse automated text/timeline filter (candidates for manual inspection, not standalone claims).
 
 ## 1. Unique Non-Trivial Line Overlaps (present in crucible + 1-2 repos)
 
