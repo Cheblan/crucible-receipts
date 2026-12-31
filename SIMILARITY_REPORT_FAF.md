@@ -1,10 +1,10 @@
-# Грубый скан похожести текста и таймлайнов: `faf` vs внешние репы (без `faf-archive` и `strixite`)
+# Control Scan (Code Similarity and 48h Timelines): `faf` vs External Repos (excluding `faf-archive` and `strixite`)
 
-Проверено реп: **18**. Время: **18.3s** (1 поток).
+Repos scanned: **18**. Runtime: **18.3s** (1 thread).
 
-## 1. Уникальные совпадения нетривиальных строк кода
+## 1. Unique Non-Trivial Line Overlaps
 
-| Репа | Уникальных совпавших строк |
+| Repo | Unique matching lines |
 | :--- | ---: |
 | `warpgrid` | 68 |
 | `crucible-strix-halo` | 64 |
@@ -24,9 +24,9 @@
 | `strix-benchmarks` | 1 |
 | `strix-halo-silicon-atlas` | 1 |
 
-## 2. Подряд идущие блоки (>= 3 похожих строк рядом, топ 25)
+## 2. Consecutive Matching Blocks (>= 3 lines, top 25)
 
-### `HTR-Loom-Serve-DeepSeek` `src/dsv41_vision.cpp:90` ↔ `faf` `serve/tokenizer.cpp:76` (4 строк)
+### `HTR-Loom-Serve-DeepSeek` `src/dsv41_vision.cpp:90` ↔ `faf` `serve/tokenizer.cpp:76` (4 lines)
 ```cpp
 // 90 <-> 76
 52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-2,-1,-1,
@@ -37,7 +37,7 @@
 // 94 <-> 80
 41,42,43,44,45,46,47,48,49,50,51,-1,-1,-1,-1,-1,
 ```
-### `warpgrid` `src/vision_preprocess.hpp:68` ↔ `faf` `serve/tokenizer.cpp:76` (4 строк)
+### `warpgrid` `src/vision_preprocess.hpp:68` ↔ `faf` `serve/tokenizer.cpp:76` (4 lines)
 ```cpp
 // 68 <-> 76
 52,53,54,55,56,57,58,59,60,61,-1,-1,-1,-2,-1,-1,
@@ -48,7 +48,7 @@
 // 72 <-> 80
 41,42,43,44,45,46,47,48,49,50,51,-1,-1,-1,-1,-1,
 ```
-### `crucible-strix-halo` `tests/deepseekv41/test_deepseekv41_gpu_parity.hip:71` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 строк)
+### `crucible-strix-halo` `tests/deepseekv41/test_deepseekv41_gpu_parity.hip:71` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 lines)
 ```cpp
 // 71 <-> 45
 dot += static_cast<double>(a[i]) * static_cast<double>(b[i]);
@@ -57,7 +57,7 @@ na += static_cast<double>(a[i]) * static_cast<double>(a[i]);
 // 73 <-> 47
 nb += static_cast<double>(b[i]) * static_cast<double>(b[i]);
 ```
-### `crucible-strix-halo` `tests/deepseekv41/test_deepseekv41_vision_gpu.hip:91` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 строк)
+### `crucible-strix-halo` `tests/deepseekv41/test_deepseekv41_vision_gpu.hip:91` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 lines)
 ```cpp
 // 91 <-> 45
 dot += static_cast<double>(a[i]) * static_cast<double>(b[i]);
@@ -66,7 +66,7 @@ na += static_cast<double>(a[i]) * static_cast<double>(a[i]);
 // 93 <-> 47
 nb += static_cast<double>(b[i]) * static_cast<double>(b[i]);
 ```
-### `libosmos` `src/text/chat_qwen.c:23` ↔ `faf` `serve/chat_template.cpp:46` (3 строк)
+### `libosmos` `src/text/chat_qwen.c:23` ↔ `faf` `serve/chat_template.cpp:46` (3 lines)
 ```cpp
 // 23 <-> 46
 "<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n"
@@ -75,7 +75,7 @@ nb += static_cast<double>(b[i]) * static_cast<double>(b[i]);
 // 25 <-> 48
 "</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified "
 ```
-### `superroc` `src/cli/serve/http_server.cpp:1240` ↔ `faf` `tools/test_support.hpp:113` (3 строк)
+### `superroc` `src/cli/serve/http_server.cpp:1240` ↔ `faf` `tools/test_support.hpp:113` (3 lines)
 ```cpp
 // 1240 <-> 113
 json::Value model = json::Value::object();
@@ -84,7 +84,7 @@ json::Value model = json::Value::object();
 // 1260 <-> 113
 json::Value model = json::Value::object();
 ```
-### `superroc` `tests/models/qwen38_flash_next/rocmfp4_gpu_test.cpp:76` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 строк)
+### `superroc` `tests/models/qwen38_flash_next/rocmfp4_gpu_test.cpp:76` ↔ `faf` `tools/test_mistral5_paged_kv.cpp:45` (3 lines)
 ```cpp
 // 76 <-> 45
 dot += static_cast<double>(a[i]) * static_cast<double>(b[i]);
@@ -93,7 +93,7 @@ na += static_cast<double>(a[i]) * static_cast<double>(a[i]);
 // 78 <-> 47
 nb += static_cast<double>(b[i]) * static_cast<double>(b[i]);
 ```
-### `warpgrid` `src/json.hpp:74` ↔ `faf` `tools/test_support.hpp:64` (3 строк)
+### `warpgrid` `src/json.hpp:74` ↔ `faf` `tools/test_support.hpp:64` (3 lines)
 ```cpp
 // 74 <-> 64
 out.push_back((char)(0xC0 | (cp >> 6)));
@@ -102,7 +102,7 @@ out.push_back((char)(0x80 | (cp & 0x3F)));
 // 75 <-> 69
 out.push_back((char)(0x80 | (cp & 0x3F)));
 ```
-### `warpgrid` `src/tokenizer.hpp:238` ↔ `faf` `serve/tokenizer.cpp:78` (3 строк)
+### `warpgrid` `src/tokenizer.hpp:238` ↔ `faf` `serve/tokenizer.cpp:78` (3 lines)
 ```cpp
 // 238 <-> 78
 15,16,17,18,19,20,21,22,23,24,25,-1,-1,-1,-1,-1,
@@ -112,14 +112,14 @@ out.push_back((char)(0x80 | (cp & 0x3F)));
 41,42,43,44,45,46,47,48,49,50,51,-1,-1,-1,-1,-1,
 ```
 
-## 3. Редкие hex-константы (в faf + 1-2 репах)
+## 3. Rare Hex Constants (in faf + 1-2 repos)
 
-| Hex | В faf | В других репах |
+| Hex | In faf | In other repos |
 | :--- | :--- | :--- |
 
-## 4. Топ-50 подозрительных пар коммитов (другая репа -> faf за 0..48 ч)
+## 4. Top 50 0..48h Commit Pairs (other repo -> faf)
 
-| Score | Лаг (ч) | Источник -> faf (UTC) | Общие редкие токены |
+| Score | Lag (h) | Source -> faf (UTC) | Shared rare tokens |
 | ---: | ---: | :--- | :--- |
 | 19.6 | 11.9 | **`crucible-strix-halo`** `bedee5ab` (2026-12-29 20:00 UTC): feat(layers): add unified internal transformer PEFT LoRA host loader and validator (#<br>**`faf`** `bb90fe4` (2026-12-30 07:53 UTC): feat(lora): generalize host-only PEFT LoRA loader, validation, config, memory plan, a | `loader, lora, peft` |
 | 16.4 | 24.4 | **`libosmos`** `ce612b04` (2026-11-04 02:47 UTC): several conversations at once (maya #587's, ported): substrate-serve --parallel N on <br>**`faf`** `a0856b5` (2026-11-05 03:13 UTC): docs: v0.6.0 - long uptimes (the K/V budget and renewal), image conversations verify  | `alone, budget, conversations` |

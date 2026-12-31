@@ -1,12 +1,12 @@
-# Грубый скан похожести текста и таймлайнов: `crucible-strix-halo` vs все репы
+# Coarse Code Similarity and 48h Timeline Scan: `crucible-strix-halo` vs 19 Repos
 
-Проверено реп: **20**. Время работы: **19.8s** (1 поток).
+Repos scanned: **20**. Runtime: **19.8s** (1 thread).
 
 > ВАЖНО: это тупой текстовый фильтр (кандидаты для ручной проверки, НЕ готовые обвинения).
 
-## 1. Уникальные совпадения нетривиальных строк кода (есть в crucible + 1–2 репах)
+## 1. Unique Non-Trivial Line Overlaps (present in crucible + 1-2 repos)
 
-| Репа | Уникальных совпавших строк |
+| Repo | Unique matching lines |
 | :--- | ---: |
 | `gufo` | 277 |
 | `superroc` | 272 |
@@ -28,9 +28,9 @@
 | `strixite` | 2 |
 | `halogen-flash-server` | 1 |
 
-## 2. Подряд идущие блоки (>= 3 похожих строк рядом, топ 30)
+## 2. Consecutive Matching Blocks (>= 3 lines, top 30)
 
-### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:8324` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (7 строк)
+### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:8324` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (7 lines)
 ```cpp
 // 8324 <-> 525
 case 1: launch.template operator()<1>(); break;
@@ -47,7 +47,7 @@ case 6: launch.template operator()<6>(); break;
 // 8330 <-> 534
 case 7: launch.template operator()<7>(); break;
 ```
-### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:8324` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (5 строк)
+### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:8324` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (5 lines)
 ```cpp
 // 8324 <-> 315
 case 1: launch.template operator()<1>(); break;
@@ -60,7 +60,7 @@ case 4: launch.template operator()<4>(); break;
 // 8328 <-> 319
 case 5: launch.template operator()<5>(); break;
 ```
-### `basalt` `src/kernels/cuda/router.cu:639` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (4 строк)
+### `basalt` `src/kernels/cuda/router.cu:639` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (4 lines)
 ```cpp
 // 639 <-> 315
 case 1: launch.template operator()<1>(); break;
@@ -71,7 +71,7 @@ case 3: launch.template operator()<3>(); break;
 // 642 <-> 318
 case 4: launch.template operator()<4>(); break;
 ```
-### `basalt` `src/kernels/cuda/router.cu:639` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (4 строк)
+### `basalt` `src/kernels/cuda/router.cu:639` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (4 lines)
 ```cpp
 // 639 <-> 525
 case 1: launch.template operator()<1>(); break;
@@ -82,7 +82,7 @@ case 3: launch.template operator()<3>(); break;
 // 642 <-> 531
 case 4: launch.template operator()<4>(); break;
 ```
-### `basalt` `tools/convert/test_convert_glm5next.py:568` ↔ `crucible` `tests/test_crucible_cli.py:327` (4 строк)
+### `basalt` `tools/convert/test_convert_glm5next.py:568` ↔ `crucible` `tests/test_crucible_cli.py:327` (4 lines)
 ```cpp
 // 568 <-> 327
 with self.assertRaises(SystemExit) as cm:
@@ -93,7 +93,7 @@ with self.assertRaises(SystemExit) as cm:
 // 586 <-> 327
 with self.assertRaises(SystemExit) as cm:
 ```
-### `basalt` `tools/convert/test_convert_glm5next.py:568` ↔ `crucible` `tools/tests/test_route_bias_fit.py:395` (4 строк)
+### `basalt` `tools/convert/test_convert_glm5next.py:568` ↔ `crucible` `tools/tests/test_route_bias_fit.py:395` (4 lines)
 ```cpp
 // 568 <-> 395
 with self.assertRaises(SystemExit) as cm:
@@ -104,7 +104,7 @@ with self.assertRaises(SystemExit) as cm:
 // 586 <-> 395
 with self.assertRaises(SystemExit) as cm:
 ```
-### `gufo` `src/models/nemochonk_nano/tests/oracle/nemochonk_vision_reference.py:89` ↔ `crucible` `tests/nemochonk/test_vision_parity.py:66` (4 строк)
+### `gufo` `src/models/nemochonk_nano/tests/oracle/nemochonk_vision_reference.py:89` ↔ `crucible` `tests/nemochonk/test_vision_parity.py:66` (4 lines)
 ```cpp
 // 89 <-> 66
 freqs = 1.0 / (theta ** (torch.arange(0, dim, 2).float() / dim))
@@ -115,7 +115,7 @@ freqs_w = torch.outer(w, freqs[1::2]).float()
 // 101 <-> 75
 return torch.view_as_real(torch.polar(torch.ones_like(freqs_2d), freqs_2d))
 ```
-### `SnowLLM` `tests/test_build_wheel.py:138` ↔ `crucible` `bench/suite/test_gate_process.py:42` (4 строк)
+### `SnowLLM` `tests/test_build_wheel.py:138` ↔ `crucible` `bench/suite/test_gate_process.py:42` (4 lines)
 ```cpp
 // 138 <-> 42
 self.assertNotEqual(result.returncode, 0)
@@ -126,7 +126,7 @@ self.assertNotEqual(result.returncode, 0)
 // 159 <-> 42
 self.assertNotEqual(result.returncode, 0)
 ```
-### `SnowLLM` `tests/test_build_wheel.py:138` ↔ `crucible` `tests/test_bench_build.py:47` (4 строк)
+### `SnowLLM` `tests/test_build_wheel.py:138` ↔ `crucible` `tests/test_bench_build.py:47` (4 lines)
 ```cpp
 // 138 <-> 47
 self.assertNotEqual(result.returncode, 0)
@@ -137,7 +137,7 @@ self.assertNotEqual(result.returncode, 0)
 // 159 <-> 47
 self.assertNotEqual(result.returncode, 0)
 ```
-### `superroc` `src/models/inkling2/dspark/dspark_gpu.hip:385` ↔ `crucible` `engine/model/glm5next/gpu_head_screen.h:245` (4 строк)
+### `superroc` `src/models/inkling2/dspark/dspark_gpu.hip:385` ↔ `crucible` `engine/model/glm5next/gpu_head_screen.h:245` (4 lines)
 ```cpp
 // 385 <-> 245
 const int i = static_cast<int>(blockIdx.x * blockDim.x + threadIdx.x);
@@ -148,7 +148,7 @@ const int i = static_cast<int>(blockIdx.x * blockDim.x + threadIdx.x);
 // 413 <-> 245
 const int i = static_cast<int>(blockIdx.x * blockDim.x + threadIdx.x);
 ```
-### `superroc` `tests/models/qwen/hip/moe_routed_f16_repeat_test.cpp:896` ↔ `crucible` `bench/gdn_verify.hip:410` (4 строк)
+### `superroc` `tests/models/qwen/hip/moe_routed_f16_repeat_test.cpp:896` ↔ `crucible` `bench/gdn_verify.hip:410` (4 lines)
 ```cpp
 // 896 <-> 410
 HIP_CHECK(hipStreamSynchronize(stream));
@@ -159,7 +159,7 @@ HIP_CHECK(hipStreamSynchronize(stream));
 // 917 <-> 410
 HIP_CHECK(hipStreamSynchronize(stream));
 ```
-### `warpgrid` `src/pp_comm.hpp:5116` ↔ `crucible` `engine/runtime/tap_segment_writer.h:746` (4 строк)
+### `warpgrid` `src/pp_comm.hpp:5116` ↔ `crucible` `engine/runtime/tap_segment_writer.h:746` (4 lines)
 ```cpp
 // 5116 <-> 746
 for (size_t i = 0; i < entries.size(); ++i) {
@@ -170,7 +170,7 @@ for (size_t i = 0; i < entries.size(); ++i) {
 // 5144 <-> 746
 for (size_t i = 0; i < entries.size(); ++i) {
 ```
-### `warpgrid` `src/pp_comm.hpp:5116` ↔ `crucible` `engine/runtime/state_disk_io.h:259` (4 строк)
+### `warpgrid` `src/pp_comm.hpp:5116` ↔ `crucible` `engine/runtime/state_disk_io.h:259` (4 lines)
 ```cpp
 // 5116 <-> 259
 for (size_t i = 0; i < entries.size(); ++i) {
@@ -181,7 +181,7 @@ for (size_t i = 0; i < entries.size(); ++i) {
 // 5144 <-> 259
 for (size_t i = 0; i < entries.size(); ++i) {
 ```
-### `basalt` `serve/tests/test_documents.py:249` ↔ `crucible` `tests/test_crucible_machine.py:103` (3 строк)
+### `basalt` `serve/tests/test_documents.py:249` ↔ `crucible` `tests/test_crucible_machine.py:103` (3 lines)
 ```cpp
 // 249 <-> 103
 with self.assertRaises(ValueError) as e:
@@ -190,7 +190,7 @@ with self.assertRaises(ValueError) as e:
 // 259 <-> 103
 with self.assertRaises(ValueError) as e:
 ```
-### `basalt` `serve/tests/test_documents.py:681` ↔ `crucible` `tests/test_crucible_machine.py:103` (3 строк)
+### `basalt` `serve/tests/test_documents.py:681` ↔ `crucible` `tests/test_crucible_machine.py:103` (3 lines)
 ```cpp
 // 681 <-> 103
 with self.assertRaises(ValueError) as e:
@@ -199,7 +199,7 @@ with self.assertRaises(ValueError) as e:
 // 691 <-> 103
 with self.assertRaises(ValueError) as e:
 ```
-### `basalt` `tools/convert/test_from_exl3.py:314` ↔ `crucible` `tests/test_crucible_cli.py:327` (3 строк)
+### `basalt` `tools/convert/test_from_exl3.py:314` ↔ `crucible` `tests/test_crucible_cli.py:327` (3 lines)
 ```cpp
 // 314 <-> 327
 with self.assertRaises(SystemExit) as cm:
@@ -208,7 +208,7 @@ with self.assertRaises(SystemExit) as cm:
 // 328 <-> 327
 with self.assertRaises(SystemExit) as cm:
 ```
-### `basalt` `tools/convert/test_from_exl3.py:314` ↔ `crucible` `tools/tests/test_route_bias_fit.py:395` (3 строк)
+### `basalt` `tools/convert/test_from_exl3.py:314` ↔ `crucible` `tools/tests/test_route_bias_fit.py:395` (3 lines)
 ```cpp
 // 314 <-> 395
 with self.assertRaises(SystemExit) as cm:
@@ -217,7 +217,7 @@ with self.assertRaises(SystemExit) as cm:
 // 328 <-> 395
 with self.assertRaises(SystemExit) as cm:
 ```
-### `gufo` `src/ext/extension_manager/src/model/arguments.rs:19` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 строк)
+### `gufo` `src/ext/extension_manager/src/model/arguments.rs:19` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 lines)
 ```cpp
 // 19 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -226,7 +226,7 @@ with self.assertRaises(SystemExit) as cm:
 // 39 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/ext/extension_manager/src/model/arguments.rs:19` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 строк)
+### `gufo` `src/ext/extension_manager/src/model/arguments.rs:19` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 lines)
 ```cpp
 // 19 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -235,7 +235,7 @@ with self.assertRaises(SystemExit) as cm:
 // 39 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/families/qwen/qwen4exp_engine/rocm/kernels_small_gemm.hip.cpp:432` ↔ `crucible` `engine/model/inkling2/gpu_slot_attention.h:62` (3 строк)
+### `gufo` `src/families/qwen/qwen4exp_engine/rocm/kernels_small_gemm.hip.cpp:432` ↔ `crucible` `engine/model/inkling2/gpu_slot_attention.h:62` (3 lines)
 ```cpp
 // 432 <-> 62
 launch.template operator()<true, true>();
@@ -244,7 +244,7 @@ launch.template operator()<true, false>();
 // 441 <-> 70
 launch.template operator()<false, false>();
 ```
-### `gufo` `src/formats/png/src/decode.rs:18` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 строк)
+### `gufo` `src/formats/png/src/decode.rs:18` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 lines)
 ```cpp
 // 18 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -253,7 +253,7 @@ launch.template operator()<false, false>();
 // 30 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/formats/png/src/decode.rs:18` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 строк)
+### `gufo` `src/formats/png/src/decode.rs:18` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 lines)
 ```cpp
 // 18 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -262,7 +262,7 @@ launch.template operator()<false, false>();
 // 30 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/serving/embed/src/request.rs:4` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 строк)
+### `gufo` `src/serving/embed/src/request.rs:4` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 lines)
 ```cpp
 // 4 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -271,7 +271,7 @@ launch.template operator()<false, false>();
 // 19 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/serving/embed/src/request.rs:4` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 строк)
+### `gufo` `src/serving/embed/src/request.rs:4` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 lines)
 ```cpp
 // 4 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -280,7 +280,7 @@ launch.template operator()<false, false>();
 // 19 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/serving/text/generation_parse/src/config.rs:8` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 строк)
+### `gufo` `src/serving/text/generation_parse/src/config.rs:8` ↔ `crucible` `rust/crucible-server/src/draft_capture/mod.rs:66` (3 lines)
 ```cpp
 // 8 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -289,7 +289,7 @@ launch.template operator()<false, false>();
 // 26 <-> 66
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `gufo` `src/serving/text/generation_parse/src/config.rs:8` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 строк)
+### `gufo` `src/serving/text/generation_parse/src/config.rs:8` ↔ `crucible` `rust/crucible-server/src/pro/strategy.rs:8` (3 lines)
 ```cpp
 // 8 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -298,7 +298,7 @@ launch.template operator()<false, false>();
 // 26 <-> 8
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 ```
-### `libosmos` `oracle/ref.py:87` ↔ `crucible` `tests/deepseekv41/test_deepseekv41_reference_parity.py:163` (3 строк)
+### `libosmos` `oracle/ref.py:87` ↔ `crucible` `tests/deepseekv41/test_deepseekv41_reference_parity.py:163` (3 lines)
 ```cpp
 // 87 <-> 163
 freqs = 1.0 / (base ** (torch.arange(0, dim, 2, dtype=torch.float32) / dim))
@@ -307,7 +307,7 @@ ramp = ((torch.arange(dim // 2, dtype=torch.float32) - low) / max(high - low, 1e
 // 95 <-> 172
 freqs = freqs / factor * (1 - smooth) + freqs * smooth
 ```
-### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:2987` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (3 строк)
+### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:2987` ↔ `crucible` `engine/model/deepseekv41/decode_fused.h:315` (3 lines)
 ```cpp
 // 2987 <-> 315
 case 1: launch.template operator()<1>(); break;
@@ -316,7 +316,7 @@ case 2: launch.template operator()<2>(); break;
 // 2989 <-> 317
 case 3: launch.template operator()<3>(); break;
 ```
-### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:2987` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (3 строк)
+### `superroc` `src/core/rocm_fp4/superroc_fp4_gemv_q8.hip:2987` ↔ `crucible` `engine/model/deepseekv41/gpu_model.h:525` (3 lines)
 ```cpp
 // 2987 <-> 525
 case 1: launch.template operator()<1>(); break;
@@ -325,7 +325,7 @@ case 2: launch.template operator()<2>(); break;
 // 2989 <-> 529
 case 3: launch.template operator()<3>(); break;
 ```
-### `superroc` `tests/models/qwen/hip/moe_routed_f16_repeat_test.cpp:1220` ↔ `crucible` `bench/gdn_verify.hip:400` (3 строк)
+### `superroc` `tests/models/qwen/hip/moe_routed_f16_repeat_test.cpp:1220` ↔ `crucible` `bench/gdn_verify.hip:400` (3 lines)
 ```cpp
 // 1220 <-> 400
 HIP_CHECK(hipStreamCreateWithFlags(&stream, hipStreamNonBlocking));
@@ -335,9 +335,9 @@ HIP_CHECK(hipStreamSynchronize(stream));
 HIP_CHECK(hipStreamSynchronize(stream));
 ```
 
-## 3. Редкие hex-константы (в crucible + 1–2 репах, топ 40)
+## 3. Rare Hex Constants (in crucible + 1-2 repos, top 40)
 
-| Hex | В crucible | В других репах |
+| Hex | In crucible | In other repos |
 | :--- | :--- | :--- |
 | `0x04034b50` | `tests/test_sec_tools_fetch_and_leak.py:624` | `radiance`:`core/format/torch_zip.cpp:100` |
 | `0x0c080604` | `engine/model/nemochonk/linear.hip:75` | `HTR-Loom-Serve-DeepSeek`:`tools/kernelgen/gen_b1.py:1427` |
@@ -354,9 +354,9 @@ HIP_CHECK(hipStreamSynchronize(stream));
 | `0x7f800001` | `bench/moe_sg_engine.hip:13` | `basalt`:`include/basalt/kernels/bf16_bits.hpp:32`, `talus-public`:`include/strata/kernels/bf16_bits.hpp:33` |
 | `0x7ff0000000000000` | `rust/crucible-server/src/metrics_py_vectors.rs:67` | `basalt`:`tools/convert/fp8_fp4_codecs.py:68`, `hrx-system`:`loom/py/loom/format/cxx/context.py:908` |
 
-## 4. Топ-60 подозрительных пар коммитов (другая репа -> crucible за 0..48 ч)
+## 4. Top 60 0..48h Commit Pairs (other repo -> crucible)
 
-| Score | Лаг (ч) | Источник -> Crucible (UTC) | Общие редкие токены |
+| Score | Lag (h) | Source -> Crucible (UTC) | Shared rare tokens |
 | ---: | ---: | :--- | :--- |
 | 17.8 | 17.6 | **`faf`** `03a5147` (2026-12-29 19:27 UTC): Replace lm_head_2s with Subspace-Deflated Split-RaBitQ verify head (z=8.5)<br>**`crucible`** `dc8bf176` (2026-12-30 13:01 UTC): feat(head-screen): add clean-room subspace-deflated Split-RaBitQ for sampled decode ( | `split-rabitq, subspace-deflated` |
 | 16.5 | 39.5 | **`warpgrid`** `6a65243` (2026-12-21 22:52 UTC): close(task): Optimize ROCm NemoChonk EXL3 prefill on gfx1151 (GPU-grouped WMMA MoE) [<br>**`crucible`** `27806dca` (2026-12-23 14:25 UTC): perf(muse_glimmer): optimize EXL3 decode, WMMA prefill, attention, and HIP Graphs (#3 | `exl3, optimize, wmma` |
