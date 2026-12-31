@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path("/home/cheblan/Desktop/crucible-stealing")
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("REPOS_DIR", ".")).resolve()
 TARGET = "crucible-strix-halo"
 OUT_MD = ROOT / "SIMILARITY_REPORT.md"
 
@@ -387,28 +387,28 @@ def main():
     time_hits = scan_timeline(repos)
 
     lines = []
-    lines.append("# Грубый скан похожести текста и таймлайнов: `crucible-strix-halo` vs все репы")
+    lines.append("# Text Similarity and Timeline Scan: `crucible-strix-halo` vs Other Repos")
     lines.append("")
-    lines.append(f"Проверено реп: **{len(repos)}**. Время работы: **{time.time() - t_start:.1f}s** (1 поток).")
+    lines.append(f"Repos scanned: **{len(repos)}**. Runtime: **{time.time() - t_start:.1f}s** (single-threaded).")
     lines.append("")
-    lines.append("> ВАЖНО: это тупой текстовый фильтр (кандидаты для ручной проверки, НЕ готовые обвинения).")
+    lines.append("> NOTE: this is a coarse text/date filter (candidates for manual review, NOT finished claims).")
     lines.append("")
 
-    lines.append("## 1. Уникальные совпадения нетривиальных строк кода (есть в crucible + 1–2 репах)")
+    lines.append("## 1. Unique Non-Trivial Code Line Matches (`crucible` + 1-2 other repos)")
     lines.append("")
-    lines.append("| Репа | Уникальных совпавших строк |")
+    lines.append("| Repo | Unique matched lines |")
     lines.append("| :--- | ---: |")
     for rname, cnt in filtered_counts.most_common():
         lines.append(f"| `{rname}` | {cnt} |")
     lines.append("")
 
-    lines.append("## 2. Подряд идущие блоки (>= 3 похожих строк рядом, топ 30)")
+    lines.append("## 2. Contiguous Blocks (>= 3 matching lines nearby, top 30)")
     lines.append("")
     if not blocks:
-        lines.append("Не найдено.")
+        lines.append("None found.")
     else:
         for n, rname, orel, trel, cur in blocks[:30]:
-            lines.append(f"### `{rname}` `{orel}:{cur[0][0]}` ↔ `crucible` `{trel}:{cur[0][1]}` ({n} строк)")
+            lines.append(f"### `{rname}` `{orel}:{cur[0][0]}` <-> `crucible` `{trel}:{cur[0][1]}` ({n} lines)")
             lines.append("```cpp")
             for oln, tln, txt in cur[:10]:
                 lines.append(f"// {oln} <-> {tln}")
@@ -416,18 +416,18 @@ def main():
             lines.append("```")
     lines.append("")
 
-    lines.append("## 3. Редкие hex-константы (в crucible + 1–2 репах, топ 40)")
+    lines.append("## 3. Rare Hex Constants (`crucible` + 1-2 other repos, top 40)")
     lines.append("")
-    lines.append("| Hex | В crucible | В других репах |")
+    lines.append("| Hex | In crucible | In other repos |")
     lines.append("| :--- | :--- | :--- |")
     for hx, tlocs, rmap in rare_hex[:40]:
         other_s = ", ".join(f"`{rn}`:`{loc}`" for rn, loc in sorted(rmap.items()))
         lines.append(f"| `{hx}` | `{tlocs[0]}` | {other_s} |")
     lines.append("")
 
-    lines.append("## 4. Топ-60 подозрительных пар коммитов (другая репа -> crucible за 0..48 ч)")
+    lines.append("## 4. Top-60 Commit Pairs (other repo -> `crucible` within 0..48h)")
     lines.append("")
-    lines.append("| Score | Лаг (ч) | Источник -> Crucible (UTC) | Общие редкие токены |")
+    lines.append("| Score | Lag (h) | Source -> Crucible (UTC) | Shared rare tokens |")
     lines.append("| ---: | ---: | :--- | :--- |")
     for score, lag, rname, o_sha, o_subj, c_sha, c_subj, shared, c_ts in time_hits[:60]:
         o_s = o_subj.replace("|", "\\|")[:85]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Full-history cross-repo origin & attribution scanner for crucible-strix-halo.
 
-Single-threaded, zero-network, reads local git repos in /home/cheblan/Desktop/crucible-stealing/.
+Single-threaded, zero-network, reads local git repos from sys.argv[1], $REPOS_DIR, or ".".
 For every commit in crucible-strix-halo:
   - Extracts rare technical terms from commit subject + added/modified file names.
   - Finds the earliest commit in the other 19 repos matching >= 2 rare terms (or 1 ultra-rare
@@ -16,12 +16,13 @@ import math
 import os
 import re
 import subprocess
+import sys
 import time
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path("/home/cheblan/Desktop/crucible-stealing")
+ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("REPOS_DIR", ".")).resolve()
 TARGET = "crucible-strix-halo"
 OUT_MD = ROOT / "FULL_HISTORY_AUDIT.md"
 
@@ -358,15 +359,15 @@ def main():
 
     # Write markdown report
     md = [
-        "# Полный аудит истории разработки: откуда и когда идеи приходили в `crucible-strix-halo`",
+        "# Full Development History Audit: `crucible-strix-halo` vs Other Repos",
         "",
-        f"Проверено реп: **{len(repos)}**. Коммитов проиндексировано: **{total_docs}**. Время: **{time.time()-t0:.1f}s** (1 поток).",
+        f"Repos scanned: **{len(repos)}**. Commits indexed: **{total_docs}**. Runtime: **{time.time()-t0:.1f}s** (single-threaded).",
         "",
-        "> Внимание: это автоматическая сводка по совпадению терминов и дат. Каждую строчку перед публичным заявлением нужно проверить вручную (многое в LLM-инференсе делается параллельно под релиз новых моделей).",
+        "> Note: automated term/date scan. Verify every row manually before making any public claim (much LLM inference work happens in parallel around new model launches).",
         "",
-        "## 1. Счётчик некредитованных совпадений (0..7д / 72ч / 24ч до коммитов `crucible`)",
+        "## 1. Uncredited Match Counts (0..7d / 72h / 24h before `crucible` commits)",
         "",
-        "| Репа | <= 24 ч | <= 72 ч | <= 7 дней |",
+        "| Repo | <= 24h | <= 72h | <= 7 days |",
         "| :--- | ---: | ---: | ---: |",
     ]
     for rname, cnt in pred_all.most_common():
@@ -374,23 +375,23 @@ def main():
 
     md += [
         "",
-        "## 2. Первое появление ключевых концептов: кто был раньше `crucible` (сортировка по минимальному лагу)",
+        "## 2. Concept First-Seen Matrix: Earlier Repos Before `crucible` (sorted by closest lag)",
         "",
-        "| Концепт | Лаг до ближайшего | Первый источник (UTC) | Ближайший источник (UTC) | `crucible` (UTC) | Кредит |",
+        "| Concept | Lag to closest | First source (UTC) | Closest source (UTC) | `crucible` (UTC) | Credit |",
         "| :--- | ---: | :--- | :--- | :--- | :---: |",
     ]
     for row in concept_rows:
         lag_c, c, f_rn, f_ts, f_sha, f_subj, lag_f, cr_f, cl_rn, cl_ts, cl_sha, cl_subj, cr_cl, c_ts, c_sha, c_subj, n_ear = row
         cr = "YES" if (cr_f or cr_cl) else "**NO**"
         md.append(
-            f"| **`{c}`** | {lag_c:.1f} ч | `{f_rn}` `{f_sha}` ({fmt_ts(f_ts)}) | `{cl_rn}` `{cl_sha}` ({fmt_ts(cl_ts)}) | `{c_sha}` ({fmt_ts(c_ts)}): {c_subj.replace('|','/')[:60]} | {cr} |"
+            f"| **`{c}`** | {lag_c:.1f}h | `{f_rn}` `{f_sha}` ({fmt_ts(f_ts)}) | `{cl_rn}` `{cl_sha}` ({fmt_ts(cl_ts)}) | `{c_sha}` ({fmt_ts(c_ts)}): {c_subj.replace('|','/')[:60]} | {cr} |"
         )
 
     md += [
         "",
-        "## 3. Топ-80 самых сильных пар коммитов (0..7 дней до `crucible`, score >= 14)",
+        "## 3. Top-80 Strongest Commit Pairs (0..7 days before `crucible`, score >= 14)",
         "",
-        "| Score | Лаг | Кредит | Источник -> Crucible (UTC) | Общие токены |",
+        "| Score | Lag | Credit | Source -> Crucible (UTC) | Shared tokens |",
         "| ---: | ---: | :---: | :--- | :--- |",
     ]
     for score, lag, rname, o_sha, o_subj, c_ts, c_sha, c_subj, shared, credited in pair_hits[:80]:
@@ -398,7 +399,7 @@ def main():
         o_s = o_subj.replace("|", "/")[:80]
         c_s = c_subj.replace("|", "/")[:80]
         md.append(
-            f"| {score:.1f} | {lag/3600:.1f} ч | {cr} | **`{rname}`** `{o_sha}` ({fmt_ts(c_ts-lag)}): {o_s}<br>**`crucible`** `{c_sha}` ({fmt_ts(c_ts)}): {c_s} | `{', '.join(shared[:6])}` |"
+            f"| {score:.1f} | {lag/3600:.1f}h | {cr} | **`{rname}`** `{o_sha}` ({fmt_ts(c_ts-lag)}): {o_s}<br>**`crucible`** `{c_sha}` ({fmt_ts(c_ts)}): {c_s} | `{', '.join(shared[:6])}` |"
         )
 
     OUT_MD.write_text("\n".join(md), encoding="utf-8")

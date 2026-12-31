@@ -10,15 +10,15 @@ This repository archives **only verifiable engineering receipts**: UTC commit ti
 
 ---
 
-## Resolution / Epilogue (`2026-12-31 01:07-01:11 UTC`)
+## Resolution / Epilogue (`2026-12-31 01:07-01:18 UTC`)
 
-Following the public Discord callout and archived receipts above, `jaedync/crucible-strix-halo` addressed all three core items within ~25 minutes:
+**UPD:** Following the public Discord callout and archived receipts below, `jaedync/crucible-strix-halo` cleaned up all three core items within ~35 minutes (all three PRs are now **merged**; current `main` HEAD: `4155402594167228d15b9c125a5212d22ebbdcfd`):
 
-1. **PR #698 [MERGED `8ddb28ac`, `2026-12-31T01:11:27Z`, [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json)]**: reverted PR #672 (`Split-RaBitQ`) completely (all 46 added/modified files). The PR body acknowledges that the task brief used `Cheblan/faf`'s benchmark bar, coined name (`Split-RaBitQ`), and design parameters (`z = 8.5`, nested 1-bit/2-bit planes, 3-round 512-point FWHT) from `Cheblan/faf` PR #93/#98/#100 (`docs/SPLIT_RABITQ.md`) without credit, and states: *"Credit belongs to `Cheblan/faf` for the Split-RaBitQ design, naming, and tail-audit methodology."*
+1. **PR #698 [MERGED `8ddb28ac`, `2026-12-31T01:11:27Z`, [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json)]**: reverted PR #672 (`Split-RaBitQ`) completely (all 46 added/modified files). The PR body still frames the code as derived from three arXiv papers without reading `Cheblan/faf` source code, while admitting the worker brief used `Cheblan/faf`'s benchmark bar, coined name (`Split-RaBitQ`), and design parameters (`z = 8.5`, nested 1-bit/2-bit planes, 3-round 512-point FWHT) from `Cheblan/faf` PR #93/#98/#100 (`docs/SPLIT_RABITQ.md`) without credit, and states: *"Credit belongs to `Cheblan/faf` for the Split-RaBitQ design, naming, and tail-audit methodology."*
 2. **PR #697 [MERGED `c9806a37`, `2026-12-31T01:07:08Z`, [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json)]**: published the Dec 25 `faf_3f0a8a1_strip_n_guard.patch` ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)), credited `@yukij3` and `Cheblan/faf#29`, recorded both unmodified (`7b5e114a`) and patched (`9385d9ca`) binary digests, and updated `tools/rival/README.md`, `docs/QUALITY.md`, `docs/BENCHMARKS.md`, and `docs/RIVALS.md` to disclose that OpenAI `logprobs` disables default `CRUCIBLE_HEAD_SCREEN=auto` (`Q2`).
-3. **PR #699 [OPEN `2026-12-31T01:10:42Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Halogen's `answer_room`, `tool_call_from_reasoning`, and `--end-of-turn-guard` were not listed in that permissive-only sweep.)*
+3. **PR #699 [MERGED `41554025`, `2026-12-31T01:18:57Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Halogen's `answer_room`, `tool_call_from_reasoning`, and `--end-of-turn-guard` were not listed in that permissive-only sweep.)*
 
-Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93`).
+Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93` and the `bb5ad9d2` default-precision audit in §4.B).
 
 ---
 
@@ -164,12 +164,18 @@ Verbatim from `engine/exl3/head_screen.h:3` ([`receipts/crucible_head_screen_bcf
 - Sampled reports **99.92% top-20 recall** (~1 in 1,250 top-20 tokens silently dropped).
 - **Disabled unconditionally under `logprobs`**, so OpenAI API `logprobs` KLD runs never exercise the default `lm_head` path.
 
-### B. Other shortcuts behind `CRUCIBLE_EXACT=0`
-- **`CRUCIBLE_GDN_STATE_BF16` = default `"auto"` (ON)** on Qwen4 (`CHANGELOG.md:1427,1578`) and Flash-Next (`3758776`, `2026-12-29 04:10 UTC`, PR #603). `CRUCIBLE_EXACT=1` restores `FP32`.
+### B. Other shortcuts behind `CRUCIBLE_EXACT=0` (checked on `bcf7909` / `bb5ad9d2`)
+- **`CRUCIBLE_HC_WMMA = 2` (default ON, `engine/switches.h:63`, `engine/layers/hc_int8.h:1-14`):** deterministically quantizes Hyper-Connection `fn` and `up` weights (`1,281 MB` in FP16) to **`INT8`** with FP16 group scales on Qwen3.8 Flash-Next and Qwen4 (`CHANGELOG.md:1682, 2831`). No isolated KL figure is published (only *"The tokens can differ from v0.37.3"*). `CRUCIBLE_EXACT=1` restores FP16 (`=1`).
+- **`CRUCIBLE_HC_MIX_HI = 1` (default ON, `engine/switches.h:62`, `CHANGELOG.md:2639-2640`):** drops the FP16 low half of `t` in bulk prefill HC mix and WMMA HC reads. Self-reported impact: **`+0.00018` KL to BF16**. `CRUCIBLE_EXACT=1` or `=0` keeps both halves.
+- **`CRUCIBLE_QSA_POOL_BF16 = auto` (default ON on EXL3, `engine/switches.h:105`, `engine/layers/qsa_numerics.h:10-14`):** stores the QSA indexer pool (`ik_pool`) in **`BF16`** on all EXL3 checkpoints (`FP32` on FP8 and `CRUCIBLE_EXACT=1`). No isolated KL figure published.
+- **`CRUCIBLE_GDN_STATE_BF16 = auto` (default ON on both Qwen4 and Flash-Next, `engine/switches.h:59`, `engine/layers/numerics.h:135-138`):** enabled on Qwen4 (`CHANGELOG.md:1578`) and Flash-Next (`3758776`, `2026-12-29 04:10 UTC`, PR #603). Note that `engine/layers/README.md:21` is **stale** (still states *"while Flash-Next keeps FP32 storage"*). Qwen4 64-pos KL (`CHANGELOG.md:1580`): `short_256` `0.000201`, `long_4k` `0.000115`, `64/64` top-1; Flash-Next KL unpublished. `CRUCIBLE_EXACT=1` restores `FP32`.
+- **Fast approximate `__expf()` across core layers (ungated on `NumericsExact()`):** used in `engine/layers/gdn_verify.h:386`, `gdn_verify_split.h:144`, `kernels/prefill_gdn.h:229,530,555`, `kernels/prefill_qsa.h:221,226`, `kernels/prefill_qsa_union.h:233,242,431,438,1117,1124,1443,1450`, `moe_sg_stage.h:167-168,269-270`, `moe_stage.h:140-141`, `ops.h:570,1394-1395,1435`, `persistent_ops.h:197`, `prefill_moe.h:829,837,884,888`, `qsa_long.h:618,681,760,846,871`, `qwen4_kernels.h:1908-1909`, and `qwen4_moe_dyn.h:56-57`. No isolated KL figure published.
+- **NemoChonk load-time quantization and `v0.59.0` compact GDP overlay (`docs/NEMOCHONK_DESIGN.md:7-17, 322`, `docs/BENCHMARKS.md:24-25`, `engine/switches.h:76-77`):** under `CRUCIBLE_EXACT=0`, GDP inputs use `Q4` (`g32`), dense and shared FFNs use `Q5`, GDP outputs and DSA projections use `Q6`, and **`lm_head` uses `Q8_G64` only for the first `65,536` output IDs while the remaining `196,608` (75% of the vocab) use `Q6` with 32-weight scales**. Starting in **`v0.59.0`**, the default `native_prefill` overlay also packs GDP weights at `Q5/Q4/Q6` (`1,408 MiB`; was bit-exact BF16 Huffman in `v0.58.2`). Also defaults `CRUCIBLE_NEMO_REUSE_REPLY=1` (`switches.h:76`). No KL vs an external BF16 teacher is published for `v0.59.0+`.
 - **NemoChonk KV and index keys (`k_idx`) in `FP8`** (`engine/runtime/kv_page_pool_types.h:51-52`):
   - `kNemoTargetDsaKvRowBytes = 528; // 256 B K FP8 + 256 B V FP8 + 16 B scales`
   - `kNemoIndexKeyBytes = 132; // 128 B FP8 index key + 4 B FP32 scale`
   - By comparison, `faf` keeps `k_idx` (`[256, 128]`) and `mtp_dsa` in `BF16` even with `--kv-cache q8`.
+- **Stale Qwen4 BF16 baseline (`docs/QWEN4.md:271-284`, `5,132` rows):** measured on **Dec 4, 2026 (`v0.42.5`)**, **before** both `CRUCIBLE_GDN_STATE_BF16=auto` (`v0.44.16`) and default Q2 `head_screen` (`v0.44.28`). Even there: `Crucible FP8` vs `BF16` = `0.0446` (`93.47%` top-1); `Crucible FP8` vs dequantized `HF FP8` (engine only) = `0.0360` (`93.78%` top-1; `4K: 0.0571`, `32K: 0.0566`, vs BF16 eager/sdpa noise floor `0.0256-0.0390`).
 - **Self-reported `v0.46.8` vs `CRUCIBLE_EXACT=1` runtime drift (`2026-12-18 23:28`, 16K Markdown, identical weights):**
   - `4,096`: `0.01155 nats`; `8,192`: `0.00246 nats`; `12,288`: `0.02640 nats`; `16,384`: `0.00006 nats`; **32 teacher-forced rows after 16K: mean `0.0256 nats`**.
   - For scale, Mistral 5 Nano runtime drift in `faf` (`0292bd3`): `half-u + bf16` vs `exact + bf16x2` = `0.00046 - 0.00091 nats`; `kv-cache q8` vs `bf16` = `0.00052 - 0.00095 nats`.
@@ -206,7 +212,10 @@ Verbatim from `engine/exl3/head_screen.h:3` ([`receipts/crucible_head_screen_bcf
 
 ## 6. Reproducing These Checks
 
-- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (pinned: `bcf7909ff348e0cee5d932cd42525b8451c3b671`)
+- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (initial audit pin: `bcf7909ff348e0cee5d932cd42525b8451c3b671`; post-resolution `HEAD` at `#699`: `4155402594167228d15b9c125a5212d22ebbdcfd`)
+- `gh pr view 697 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json))
+- `gh pr view 698 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json))
+- `gh pr view 699 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json))
 - `gh pr view 672 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr672.json`](receipts/crucible_pr672.json))
 - `gh pr view 441 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr441.json`](receipts/crucible_pr441.json))
 - `gh pr view 29 -R Cheblan/faf` (snapshot: [`receipts/faf_pr29.json`](receipts/faf_pr29.json))
