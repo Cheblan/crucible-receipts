@@ -103,6 +103,10 @@ Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.
 - **`2026-10-22 20:59`:** *"The main difference is exactness."*
 - **`2026-12-20 00:12`:** confirmed testing runs on a single 128 GB Strix Halo with `Neon`/`Astra` writing kernels.
 - **`2026-12-18 23:28` and `23:44`:** `Cheblan` thanked him publicly for a verbal chat hint (*"thanks for the single-launch GDP scan pointer, a tiled variant saved us ~700 MiB of scratch!"*); `Jaedyn` posted `v0.46.8` vs `CRUCIBLE_EXACT=1` 16K runtime drift (`0.0256 nats`, see §4.B) and explicitly cited `tiled FP8 DSA indexing`.
+- **`2026-12-31 07:44 / 07:57 +07` (public response confirming clean-room AGPL-to-Apache agent behavior, [screenshot](screenshots/2026-12-31_jaedyn_admission_thread.jpg)):**
+  - `07:44`: *"Sorry on the faf optimization bit, the software factory has been as we are now very aware misaligned. I of course would never intentionally do that, and I'll fix this asap. Apologies of course / I've been out and about the past week and have been more hands off than I should"*
+  - `07:57`: *"I believe the misalignment came from the clankers attempting to be compliant to keep Crucible Apache-2.0 open source without pulling in verbatim AGPL-3.0 code. But that doesn't preclude from requiring accreditation where it's due. / Working on the ask from yukij as well, but I'm busy tonight so it might take longer, sorry"*
+  - Left unanswered in this thread: documenting that OpenAI `logprobs` unconditionally disables the default Q2 `head_screen` (`engine/exl3/head_screen.h:3`).
 - *Explicitly excluded as evidence of cross-repo monitoring:* `2026-12-20 00:33` ([screenshot](screenshots/2026-12-20_jaedyn_postbox_owner_session.jpg)) says *"It can poll for changes to the repo"*, where *"the repo"* ambiguously refers to Crucible's own repo.
 
 ---
