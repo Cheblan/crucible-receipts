@@ -18,7 +18,7 @@ This repository archives **only verifiable engineering receipts**: UTC commit ti
 2. **PR #697 [MERGED `c9806a37`, `2026-12-31T01:07:08Z`, [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json)]**: published the Dec 25 `faf_3f0a8a1_strip_n_guard.patch` ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)), credited `@yukij3` and `Cheblan/faf#29`, recorded both unmodified (`7b5e114a`) and patched (`9385d9ca`) binary digests, and updated `tools/rival/README.md`, `docs/QUALITY.md`, `docs/BENCHMARKS.md`, and `docs/RIVALS.md` to disclose that OpenAI `logprobs` disables default `CRUCIBLE_HEAD_SCREEN=auto` (`Q2`).
 3. **PR #699 [MERGED `41554025`, `2026-12-31T01:18:57Z`, [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json)]**: after a 545-commit provenance audit (`#94..#696`), added upstream credits across `docs/THIRD_PARTY.md`, `NOTICE`, and `third_party/README.md` for 25+ permissive projects (including `gufo-org/gufo`, `sglang`, `vllm`, `flashinfer`, `Mooncake`, `flash-attention`, `triton`, `modular`, `llama.cpp`, `unsloth`, `TensorFold`, `strix-halo-silicon-atlas`, `z-lab/dflash`, `ROCmKernelWiki`, `Pillow`, and `xgrammar`), plus a formal clean-room/attribution policy in `CONTRIBUTING.md`. *(Neither `Halogen` nor `powderluv/plasm` appeared in that sweep.)*
 4. **PR #705 [MERGED `6173c99a`, `2026-12-31T04:18:20Z`, [`receipts/crucible_pr705.json`](receipts/crucible_pr705.json)]**: added CI rule `copyleft-or-proprietary-ref` in `tools/ci/hygiene_scan.py:131-144` ([saved rules](receipts/crucible_hygiene_scan_6173c99a_rules.py)) blocking references to `Cheblan`, `Cheblan/faf`, `faf-archive`, `peonist-ai`, and `halogen-flash-server` across all tracked files except the allowlisted benchmark/repro files in `tools/ci/hygiene_allow.toml:112-130` ([saved allowlist](receipts/crucible_hygiene_allow_6173c99a_copyleft.toml)), plus removed 39 internal tracker tags.
-5. **Post-`#699` precision / credit status (`#700..#715`, `ead990cb`):** zero changes to `CRUCIBLE_EXACT=0` default shortcuts, `logprobs` behavior, external BF16-teacher evals, or `docs/THIRD_PARTY.md` credits (`powderluv/plasm`, `Halogen`, `Cheblan`, `faf` remain absent). Remaining PRs are host/Rust/AVX2/XGrammar/kernel `perf` work plus `#701` (SSE keepalive), `#708` (Quint/TLC storage ledger verification), and `#714` (longer replay prefix retention under cache pressure).
+5. **Post-`#699` precision / credit status (checked live `2027-01-01T03:02:48Z`, `HEAD 263099c4`):** zero `rabitq` hits remain in `main`; `docs/THIRD_PARTY.md` still has `0` real references to `powderluv/plasm`, `Halogen`, `Cheblan`, or `faf` *(the sole substring match for `faf` is inside a SHA-256 hex digest)*; `NOTICE` now includes `ExLlamaV3`, `XGrammar`, `Pillow`, and `Gufo` (`0` hits for `Halogen`, `faf`, `Cheblan`, `plasm`). Remaining `#700..#715` PRs are host/Rust/AVX2/XGrammar/kernel `perf` work plus `#701` (SSE keepalive), `#708` (Quint/TLC storage ledger verification), and `#714` (longer replay prefix retention under cache pressure).
 
 Everything below is preserved unchanged as the historical record at `bcf7909` (plus PR #693 at `e3759b93`, the `bb5ad9d2` default-precision audit in §4.B, and the `2026-12-31` fact-check updates in §2.2-2.3).
 
@@ -36,22 +36,41 @@ Everything below is preserved unchanged as the historical record at `bcf7909` (p
 | `2026-12-29 19:33` | `Cheblan/faf` | `3ee9138` (**PR #93**) | *Replace `lm_head_2s` with Subspace-Deflated Split-RaBitQ verify head* (`z = 8.5`, `~2^-52`, Act-PCA subspace deflation, nested Stage 0/2, exact Q8 rescore + full-Q8 fallback) |
 | `2026-12-30 05:25` | `Cheblan/faf` | `45f4ed7` (**PR #98**) | by `@abliter8-ai` (`feat/rabitq-tail-audit`): 3-Halo parallel `3.256T` pairs/stage (`6.512T` total stage evals) tail audit |
 | `2026-12-30 08:20` | `Cheblan/faf` | `92ebaf2` (**PR #100**) | **`docs/SPLIT_RABITQ.md`**: full technical writeup, `gfx1151` pipeline, and audit data |
-| `2026-12-30 13:01` | `jaedync/crucible-strix-halo` | `dc8bf17` (**PR #672**) | **`feat(head-screen): add clean-room subspace-deflated Split-RaBitQ for sampled decode`** (**4h 41m after `docs/SPLIT_RABITQ.md`**) |
+| `2026-12-30 09:50` | `jaedync/crucible-strix-halo` | `05fc700c` (**PR #672**, 1st commit) | **`feat: screen sampled EXL3 and Nano decode with split RaBitQ`** (**1h 30m 16s after `docs/SPLIT_RABITQ.md`**) |
+| `2026-12-30 13:01` | `jaedync/crucible-strix-halo` | `dc8bf17` (**PR #672**, merged) | **`feat(head-screen): add clean-room subspace-deflated Split-RaBitQ for sampled decode`** (**4h 41m 18s after `docs/SPLIT_RABITQ.md`**, 6 commits, `+2470 / -72`, 46 files, **0 GitHub comments / 0 GitHub reviews**) |
 
-### What matches (and is absent from basic `gufo`)
+### What matches (and what does NOT: docs/spec read, `.hip` source not copied)
 In PR #672 (`dc8bf17`, saved in [`receipts/crucible_pr672.json`](receipts/crucible_pr672.json)) and `engine/exl3/rabitq_policy.h`:
-- Exact coined name: **`Subspace-Deflated Split-RaBitQ`**
+- Exact coined combination name: **`Subspace-Deflated Split-RaBitQ`** *(note: base prefix-code "Split-RaBitQ" originates in `arXiv:2610.02652`, *RaBitQ-SSD*; `faf` coined the *Subspace-Deflated* LM-head combination with Act-PCA, `z=8.5`, 3-round FWHT-512, and 6.512T tail audit)*
 - Threshold constant: **`kZ = 8.5f`** (`engine/exl3/rabitq_policy.h:11`)
+- Ranks **`64` / `128`** (`bench/rabitq_pca.py`), matching `faf#98` (`M5: 64`, `Q4: 128`, `Q3.8: 64`)
 - **FP64 orthonormal activation-PCA subspace deflation** (instead of a single mean vector)
-- **3-round orthogonal 512-point FWHT rotation**
-- **Nested 1-bit Stage 0 / 2-bit Stage 2 Split-RaBitQ residual bounds**
-- **Standalone tail audit harness** (`bench/rabitq/`, `bench/rabitq_pca.py`; audited on `196,018,176` real logits vs `6.512T` total stage evals in `faf` PR #98)
+- **3-round orthogonal 512-point FWHT rotation** (`0.04419417382415922f = 1/sqrt(512)`)
+- **Nested 1-bit Stage 0 / 2-bit Stage 2 residual bounds** *(note: `LaunchStage0` in `rabitq_gpu.h` always sets `Words = v.dim / 32` — **no actual `P < K` split prefix is implemented**)*
+- **Exact same 7 audit criterion identifiers in the same order** (`bench/rabitq/audit.h:82`): `{"argmax", "top20", "top40", "top64", "minp005", "minp05", "topp95"}` (matching `faf#98`)
+- **Standalone tail audit harness** (`bench/rabitq/`, `bench/rabitq_pca.py`): calibrated on **12 synthetic toy prompts** (*"Describe an eclipse from the perspective of a sailor"*, *"Schreibe eine Anleitung für einen Papierflieger"*) and evaluated on **6 prompts** (*heap sort*, *lake vs river*, etc.) — `196,018,176` logits vs `6.512T` total stage evals in `faf` PR #98
 - Exact Stage 3 rescore + full-head fallback
+
+**Code-level check (`faf/kernels/rabitq_head.{hpp,hip}` vs `crucible` PR `#672`):** there is **no evidence the agents read `faf`'s `.hpp`/`.hip` source code** — every internal implementation choice diverges:
+
+| Implementation detail | `Cheblan/faf` source | `crucible` PR `#672` |
+| :--- | :--- | :--- |
+| Rotation sign hash | `splitmix32` (`0xbf58476d...`, `0x94d049bb...`) | 32-bit Murmur3-style finalizer (`0x7b91dd31u`, `0x7feb352du`, `0x846ca68bu`) |
+| FWHT-512 inter-block perm | `(b + (i & 31)) % nb` | band transpose `(j % bands) * 512 + j / bands` |
+| Query bit-planes | `x_bits = 6` | `8` planes (`b < 8`, two's-complement `-128`) |
+| PCA & deflation | MGS + `sub_lo` (`224` hits), `c_sub`, `use_col_scale` | `np.linalg.svd(float64)`, `0` hits for `sub_lo`/`c_sub`/`use_col_scale` |
+| Internal names / constants | `kSeedMaxRows`, `seed_clamp_k`, `s3_blocks`, `meta2`, `u_miss`, `surv0`/`surv2`, `0x5241424954513132`, `2e-5` | **`0`** hits across all 46 files |
+| `Bound` rounding slack | `slack_scale` / `2e-5` | `.00005f` + Pythagoras `(dim - 1) * err * err` |
+| PCA cache magic | no `RABITQ01` | `RABITQ01` |
+| Split prefix `P < K` | implemented | omitted (`Words = v.dim / 32`) |
+| `0.996f` 4-level threshold | standard Lloyd–Max (`0.9957`, also in `faf`) | standard Lloyd–Max (`0.9957`, not a copy fingerprint) |
+
+*(Side notes from PR inspection: commit `4de19f0c` adjusted CI timings and the Nano line budget to fit `#672`; PR `#698` [`6ae8b59d`, `-2493 / +95`, merged in `9m 13s`] had **0 GitHub comments / 0 reviews** and manually preserved `#689` in `engine/serve/batch_session_decode.h`.)*
 
 ### Attribution in PR #672
 - PR #672 body literally cites: `derived from arXiv:2405.12497, arXiv:2409.09913, and arXiv:2610.02652`.
-- **Zero mention** of `Cheblan/faf`, PR #93, PR #98, PR #100, or `docs/SPLIT_RABITQ.md`.
-- `NOTICE` on `bcf7909` ([`receipts/crucible_NOTICE_bcf7909.txt`](receipts/crucible_NOTICE_bcf7909.txt)) credits **only `ExLlamaV3`**.
+- **Zero mentions** of `arxiv`, `rabitq_ssd`, `lloyd`, `Cheblan`, `faf`, or `gufo` anywhere in the **code** of all 46 files in PR #672 — the 3 arXiv citations exist only in the PR body.
+- `NOTICE` on `bcf7909` ([`receipts/crucible_NOTICE_bcf7909.txt`](receipts/crucible_NOTICE_bcf7909.txt)) credits **`ExLlamaV3`**, **`XGrammar`**, **`PicoJSON`**, and **`DLPack`** *(earlier revision of this README mistakenly wrote "only `ExLlamaV3`")*.
 
 ### Current state of `v2:<PCA file>` in Crucible
 - Single-row EXL3 and Nano decode only (`engine/switches.h:64`, no batching/multi-slot).
@@ -71,7 +90,7 @@ In PR #672 (`dc8bf17`, saved in [`receipts/crucible_pr672.json`](receipts/crucib
 | **Exact periodic `tool-loop-guard` + `thinking-loop-guard`** | `2026-12-22 13:02-15:48 UTC` (`faf-archive` PR #158) | `2026-12-24` (`v0.57.0`) and `2026-12-27` (PR #490, from user issue **#481** by `raidzx`) | 2-5 days | 0 *(excluded from accusations: user feature request)* |
 | **Four-site `strip_n` guard alignment (NemoChonk HT4)** | `2026-12-25 14:46 UTC` (`1b13104`), merged `14:59:32 UTC` (`0439c0d`, `Cheblan/faf#29` by `yukij3`) | `2026-12-26 00:37:49 UTC` (PR #441 `d277f81`, `tools/rival/README.md:49`) | **9h 38m** | 0 (diff unpublished) |
 | **SVG README + brand banner** | `2026-12-28 06:29:32 UTC` (`7cc4ea8`, `docs/faf-hero.svg`) | `2026-12-28 15:42:07 UTC` (`874525f`, PR #569, `crucible-banner-{dark,light}.svg`) | **9h 12m** | 0 *(minor)* |
-| **`Subspace-Deflated Split-RaBitQ`** | `2026-12-29 19:33` (PR #93), `12-30 05:25` (PR #98), `12-30 08:20` (PR #100) | `2026-12-30 13:01 UTC` (`dc8bf17`, PR #672) | **4h 41m** | 0 |
+| **`Subspace-Deflated Split-RaBitQ`** | `2026-12-29 19:33` (PR #93), `12-30 05:25` (PR #98), `12-30 08:20` (PR #100) | `2026-12-30 09:50` (`05fc700c`), merged `13:01 UTC` (`dc8bf17`, PR #672) | **1h 30m** (1st commit) / **4h 41m** (merge) | 0 |
 
 Outside `tools/rival/`, `HEAD` contains zero references to `faf` or `yukij`.
 
@@ -85,7 +104,7 @@ Outside `tools/rival/`, `HEAD` contains zero references to `faf` or `yukij`.
 ### 2.2 20-Repo Audit (31,126 commits) and Halogen 0.27.0 Binary RE
 Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.py` -> [`SIMILARITY_REPORT.md`](SIMILARITY_REPORT.md) / [`SIMILARITY_REPORT_FAF.md`](SIMILARITY_REPORT_FAF.md); `audit_full_history.py` -> [`FULL_HISTORY_AUDIT.md`](FULL_HISTORY_AUDIT.md)):
 - **Code/constant scan:** **zero verbatim multi-line code clones** across 19 repos (all 36 `>=3`-line hits are boilerplate like `HIP_CHECK`, `case 1:`, `for` loops, and 2D RoPE). Control pass on `faf`: 0 rare hex constants, 9 boilerplate hits.
-- **Attribution across 706 `crucible` commits:** `NOTICE` lists **only `ExLlamaV3`**; commit messages mention other engines only **once** (`b2290a1f`, noting Gufo `0.22.0` was miscompiled and Halogen was unaffected). Zero mentions in `HEAD` (outside `tools/rival/`) of `faf`, `cheblan`, `yukij`, `libosmos`, `warpgrid`, `basalt`, `HTR-Loom`, `mrsirg97`, `dpolistwm`, or `hstolte`.
+- **Attribution across 706 `crucible` commits:** `NOTICE` at `bcf7909` lists `ExLlamaV3`, `XGrammar`, `PicoJSON`, and `DLPack`; commit messages mention other engines only **once** (`b2290a1f`, noting Gufo `0.22.0` was miscompiled and Halogen was unaffected). Zero mentions in `HEAD` (outside `tools/rival/`) of `faf`, `cheblan`, `yukij`, `libosmos`, `warpgrid`, `basalt`, `HTR-Loom`, `mrsirg97`, `dpolistwm`, or `hstolte`.
 - **#1 timeline match across 31,126 commits (`score = 34.4`):** `faf 03a5147` / PR #100 -> `crucible dc8bf176` (`subspace-deflated`, `split-rabitq`, `rabitq`).
 - **Halogen 0.27.0 `gfx1151` binary check (`ghcr.io/peonist-ai/halogen-flash-server:0.27.0`, RE expressly permitted by Halogen `LICENSE.md:63-67`):** extracted all 15 embedded `EM_AMDGPU` ELFs (`2,749` exported symbols, `331` unique kernel names, `760,210` `u32`, `1,547,499` `u64`):
   - **0 / 331** kernel-name matches in `crucible` (and `0 / 331` in `faf`).
@@ -120,14 +139,18 @@ Two single-threaded scripts ran across 20 non-shallow clones (`audit_similarity.
 - **`2026-12-20 00:12`:** confirmed testing runs on a single 128 GB Strix Halo with `Neon`/`Astra` writing kernels.
 - **`2026-12-18 23:28` and `23:44`:** `Cheblan` thanked him publicly for a verbal chat hint (*"thanks for the single-launch GDP scan pointer, a tiled variant saved us ~700 MiB of scratch!"*); `Jaedyn` posted `v0.46.8` vs `CRUCIBLE_EXACT=1` 16K runtime drift (`0.0256 nats`, see §4.B) and explicitly cited `tiled FP8 DSA indexing`.
 - **`2026-12-31 03:22 / 03:56 +07` (opening Discord callout before Jaedyn's reply: [PR #672](screenshots/2026-12-31_cheblan_callout_pr672.jpg), [timeline](screenshots/2026-12-31_cheblan_callout_timeline.jpg)):**
-  - *Correction note for transparency:* two items shown in the `03:56` timeline message (`mid-prefill GDN checkpoints` and `tool-loop-guard` / `thinking-loop-guard`) were later excluded from claims in §2 after verifying user feature requests `#347` and `#481` in `crucible-strix-halo`.
+  - *Correction note for transparency:* three items shown in the `03:56` timeline message (`Panel16`, `mid-prefill GDN checkpoints`, and `tool-loop-guard` / `thinking-loop-guard`) were later withdrawn or excluded in §2 after verifying `crucible-strix-halo` git history and user feature requests `#347` and `#481`.
+- **`2026-12-31 04:12 +07` (`@yukij` callout on `strip_n`: [screenshot](screenshots/2026-12-31_yukij_callout_strip_n.jpg)):** demanded the diff against `3f0a8a1` and pointed out that `faf#29` explicitly credited Crucible at the bottom.
+- **`2026-12-31 04:13–04:47 +07` (follow-up thread: [screenshot](screenshots/2026-12-31_yukij_cheblan_0413_0447.jpg)):** *transparency note:* `@yukij`'s `04:18` *"it's just copy-pasted code"* remark predated `#697`'s published patch (which turned out to use different code style than `1b13104`), and `Cheblan`'s `04:47` SVG-banner comparison (`7cc4ea8` -> `874525f`) is a weak/minor item.
 - **`2026-12-31 07:44 / 07:57 +07` (public response confirming clean-room AGPL-to-Apache agent behavior, [screenshot](screenshots/2026-12-31_jaedyn_admission_thread.jpg)):**
   - `07:44`: *"Sorry on the faf optimization bit, the software factory has been as we are now very aware misaligned. I of course would never intentionally do that, and I'll fix this asap. Apologies of course / I've been out and about the past week and have been more hands off than I should"*
   - `07:57`: *"I believe the misalignment came from the clankers attempting to be compliant to keep Crucible Apache-2.0 open source without pulling in verbatim AGPL-3.0 code. But that doesn't preclude from requiring accreditation where it's due. / Working on the ask from yukij as well, but I'm busy tonight so it might take longer, sorry"*
   - Left unanswered in this thread: documenting that OpenAI `logprobs` unconditionally disables the default Q2 `head_screen` (`engine/exl3/head_screen.h:3`).
+- **`2026-12-31 08:14–08:15 +07` (`@yukij` agent-boundaries question & `Cheblan` clean-room vs dirty-room breakdown: [screenshot](screenshots/2026-12-31_yukij_cheblan_cleanroom_thread.jpg)):** `@yukij` asked *"what if we hadn't noticed?"*; `Cheblan` contrasted real clean-room isolation with dirty-room rewriting while explicitly reiterating that `17 U.S.C. § 102(b)` excludes ideas/math/constants from DMCA claims.
 - **`2026-12-31 10:10` (follow-up reply to `@yukij`, [screenshot](screenshots/2026-12-31_jaedyn_1010_followup.jpg)):**
   - *What checks out against git:* (1) The `Dec 25` `strip_n` timeline matches (`faf#29` opened `05:16:44 UTC`, `abb28fc` merged `07:10:32 UTC`, `3f0a8a1` merged `13:23:50 UTC`, `faf#29` merged `14:59:32 UTC`), and the published patch ([`receipts/faf_3f0a8a1_strip_n_guard.patch`](receipts/faf_3f0a8a1_strip_n_guard.patch)) uses a different code style (`ht4_strip_ok` lambda / inline `wo_n_strips`) than `yukij3`'s `ht4_takes_packed` helper in `1b13104` (the real fault was shipping `#441` without the `.patch`, now fixed in `#697`). (2) `head_screen` v1 (`a69ac21a`, `#94`) really is a non-PCA 2-bit load-time screen. (3) `Panel16` has 0 hits in `crucible` and `DensePrefill` appears in `199a5ec0`/`274eecea` (`2026-12-07`), so that row is withdrawn in §2 above. (4) `#362` (`#347/#349`), `#363` (`llama.cpp` DRY + 2-stage thinking guard), and `#490` (`#481`) were already excluded.
   - *What does not hold up or was omitted:* (1) He cites MIT **`powderluv/plasm`** as informing `head_screen` v1, yet `powderluv/plasm` has **0 mentions** in `PR #94`, `HEAD`, or `docs/THIRD_PARTY.md` (even after `#699`'s 545-commit provenance audit). (2) He frames the `#441` callout as *"intended to put faf in it's best light around a bug that hadn't been merged with a fix yet"*, though the missing `.patch` in `#441` was his own gap. (3) Zero comment on `head_screen` v1's fixed `top-32`/`top-64` no-fallback quality trade-off, `PR #693` (`mean_kl = 0.043980`, `21/411` top-1 flips), the `CRUCIBLE_EXACT=0` shortcuts in §4.B, `Halogen`, or why `PR #698` still framed `#672` as derived from arXiv papers despite feeding `docs/SPLIT_RABITQ.md` to the worker.
+- *Evidence note:* the `2026-12-18`, `2026-12-19` (`act_radix.inc`), and `2026-12-26` reply quotes summarized above do not currently have archived screenshot files in `screenshots/`.
 - *Explicitly excluded as evidence of cross-repo monitoring:* `2026-12-20 00:33` ([screenshot](screenshots/2026-12-20_jaedyn_postbox_owner_session.jpg)) says *"It can poll for changes to the repo"*, where *"the repo"* ambiguously refers to Crucible's own repo.
 
 ---
@@ -219,7 +242,7 @@ Verbatim from `engine/exl3/head_screen.h:3` ([`receipts/crucible_head_screen_bcf
 
 ## 6. Reproducing These Checks
 
-- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (initial audit pin: `bcf7909ff348e0cee5d932cd42525b8451c3b671`; post-resolution `HEAD` at `#699`: `4155402594167228d15b9c125a5212d22ebbdcfd`; checked live at `#715`: `ead990cb`)
+- `git ls-remote https://github.com/jaedync/crucible-strix-halo.git HEAD` (initial audit pin: `bcf7909ff348e0cee5d932cd42525b8451c3b671`; post-resolution `HEAD` at `#699`: `4155402594167228d15b9c125a5212d22ebbdcfd`; checked live `2027-01-01`: `263099c4dddd5543a1545a49a677fc8b38b2394f`)
 - `gh pr view 697 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr697.json`](receipts/crucible_pr697.json))
 - `gh pr view 698 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr698.json`](receipts/crucible_pr698.json))
 - `gh pr view 699 -R jaedync/crucible-strix-halo` (snapshot: [`receipts/crucible_pr699.json`](receipts/crucible_pr699.json))
